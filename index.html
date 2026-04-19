@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delfin Su Aydoğan — Naval Architect</title>
+  <meta name="description" content="[META AÇIKLAMASI BURAYA GELECEK — Gemi İnşaatı Mühendisi ve Geliştirici olarak mesleki portföy ve çalışmalar]" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ INTRO OVERLAY ══ -->
+  <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+    <div class="intro-logo">
+      <!-- Sleek Megayacht Blueprint SVG for Intro -->
+      <svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" class="intro-ship-svg">
+        <!-- Floating Water Ripple -->
+        <path d="M 0 52 Q 30 48, 60 52 T 120 52" fill="none" stroke="rgba(100,255,218,0.2)" stroke-width="1.5"/>
+        <path d="M 10 56 Q 40 52, 70 56 T 115 55" fill="none" stroke="rgba(100,255,218,0.4)" stroke-width="1" stroke-dasharray="8 4"/>
+
+        <!-- Main Hull Structure -->
+        <path d="M 12 30 L 110 30 C 105 40, 102 43, 98 48 L 8 48 Z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+        
+        <!-- Forward Sweeping Hull Windows -->
+        <path d="M 35 40 L 85 40 Q 88 42, 85 43 L 35 43 Z" fill="#64FFDA" opacity="0.7"/>
+        <circle cx="92" cy="41.5" r="1" fill="#64FFDA"/>
+        <circle cx="96" cy="41.5" r="1" fill="#64FFDA"/>
+        
+        <!-- Superstructure Deck 1 (Main Salon) -->
+        <path d="M 14 30 L 18 20 L 75 20 Q 85 24, 95 30 Z" fill="rgba(100,255,218,0.1)"/>
+        <path d="M 28 30 L 28 20 M 45 30 L 45 20 M 62 30 L 62 20" stroke="#64FFDA" stroke-width="1" opacity="0.4"/>
+        <path d="M 14 30 L 18 20 L 75 20 Q 85 24, 95 30" fill="none" stroke="#64FFDA" stroke-width="1.2"/>
+        
+        <!-- Superstructure Deck 2 (Owner's Deck) -->
+        <path d="M 20 20 L 26 12 L 60 12 Q 68 15, 75 20 Z" fill="rgba(100,255,218,0.2)"/>
+        <path d="M 38 20 L 38 12 M 52 20 L 52 12" stroke="#64FFDA" stroke-width="1" opacity="0.5"/>
+        <path d="M 20 20 L 26 12 L 60 12 Q 68 15, 75 20" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+
+        <!-- Superstructure Deck 3 (Sun Deck & Hardtop) -->
+        <path d="M 28 12 L 32 5 L 50 5 Q 55 8, 60 12 Z" fill="#ffffff" opacity="0.1"/>
+        <path d="M 28 12 L 32 5 L 50 5 Q 55 8, 60 12" fill="none" stroke="#ffffff" stroke-width="1"/>
+        
+        <!-- Aft Deck Balcony Overhangs -->
+        <path d="M 18 20 L 14 20 L 14 30" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+        <path d="M 26 12 L 20 12 L 20 20" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+        <path d="M 32 5 L 28 5 L 28 12" fill="none" stroke="#ffffff" stroke-width="1"/>
+
+        <!-- Satcom & Radar Arch -->
+        <line x1="42" y1="5" x2="38" y2="-1" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="38" cy="-2" rx="4" ry="1.5" fill="#64FFDA"/>
+        <circle cx="48" cy="3" r="1.5" fill="#ffffff"/>
+      </svg>
+      <div class="intro-brand">Delfin Su Aydoğan</div>
+    </div>
+    <div class="intro-bar"><div class="intro-progress" id="intro-progress"></div></div>
+    <div class="intro-loading-text">Loading...</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ BACKGROUND ══ -->
+  <div class="bg-canvas" aria-hidden="true">
+    <!-- High-Performance Bathymetric Contour System -->
+    <svg class="bg-contours" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="contour-glow"><feGaussianBlur stdDeviation="1.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g fill="none" stroke="rgba(100, 255, 218, 0.07)" stroke-width="0.8" filter="url(#contour-glow)">
+        <path d="M 0 100 Q 250 80 500 120 T 1000 100" />
+        <path d="M 0 200 Q 200 230 400 180 T 800 220 T 1000 200" />
+        <path d="M 0 300 Q 300 280 600 320 T 1000 300" />
+        <path d="M 0 400 Q 250 430 500 380 T 1000 400" />
+        <path d="M 0 500 Q 400 480 800 520 T 1000 500" />
+        <!-- More organic "peaks" -->
+        <path d="M 300 0 Q 320 300 300 600" opacity="0.05" />
+        <path d="M 700 0 Q 680 300 700 600" opacity="0.05" />
+      </g>
+    </svg>
+
+    <!-- Sea Dust / Bioluminescent Particle Field -->
+    <div class="bg-particles">
+      <div class="particle p1"></div><div class="particle p2"></div>
+      <div class="particle p3"></div><div class="particle p4"></div>
+      <div class="particle p5"></div>
+    </div>
+
+    
+
+
+
+    <!-- High-Performance Luxury Anchor (Left Side) -->
+    <svg class="luxury-anchor-svg" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="anchor-glow"><feGaussianBlur stdDeviation="1.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g filter="url(#anchor-glow)" stroke="rgba(100, 255, 218, 0.4)" stroke-width="1.2" fill="none">
+        <!-- Modern Plow-style Anchor -->
+        <path d="M 50 10 L 50 80 M 50 10 A 8 8 0 1 1 50 26 M 50 10 A 8 8 0 1 0 50 26" stroke-dasharray="2 2" /> <!-- Chain hint -->
+        <path d="M 50 80 Q 20 70 10 90 L 50 110 L 90 90 Q 80 70 50 80 Z" fill="rgba(100, 255, 218, 0.1)" />
+        <line x1="20" y1="40" x2="80" y2="40" opacity="0.5" /> <!-- Crossbar -->
+        <!-- Glowing details -->
+        <circle cx="50" cy="18" r="3" fill="#64FFDA" opacity="0.6" stroke="none" />
+        <path d="M 50 110 L 50 90" stroke="#64FFDA" opacity="0.8" />
+      </g>
+    </svg>
+
+    <!-- 4 TECHNICAL ARTIFACTS: Compass, Square, Caliper, Propeller -->
+    <div class="bg-artifacts">
+      <!-- Caliper (Kumpas) -->
+      <svg class="luxury-art art-caliper" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="rgba(100, 255, 218, 0.5)" fill="none" stroke-width="1" font-family="monospace" font-size="5">
+          <!-- Main Beam -->
+          <rect x="10" y="30" width="180" height="20" rx="1" fill="rgba(100,255,218,0.03)"/>
+          
+          <!-- Millimeter markings -->
+          <g opacity="0.4">
+            <path d="M 20 30 L 20 35 M 30 30 L 30 35 M 40 30 L 40 35 M 50 30 L 50 38 M 60 30 L 60 35 M 70 30 L 70 35 M 80 30 L 80 35 M 90 30 L 90 35 M 100 30 L 100 38" />
+            <path d="M 110 30 L 110 35 M 120 30 L 120 35 M 130 30 L 130 35 M 140 30 L 140 35 M 150 30 L 150 38 M 160 30 L 160 35 M 170 30 L 170 35 M 180 30 L 180 35" />
+          </g>
+
+          <!-- Numbers -->
+          <text x="48" y="45" fill="rgba(100,255,218,0.5)" stroke="none">5</text>
+          <text x="96" y="45" fill="rgba(100,255,218,0.5)" stroke="none">10</text>
+          <text x="146" y="45" fill="rgba(100,255,218,0.5)" stroke="none">15</text>
+
+          <!-- Main Jaw (Fixed) -->
+          <path d="M 20 30 L 20 10 L 10 10 L 10 30 M 20 50 L 20 75 L 12 75 L 12 50" stroke-width="1.5"/>
+
+          <!-- Sliding Jaw -->
+          <g transform="translate(60, 0)">
+            <rect x="0" y="25" width="35" height="30" rx="1" fill="rgba(100,255,218,0.1)"/>
+            <path d="M 5 25 L 5 5 L 15 5 L 15 25 M 5 55 L 5 75 L 15 75 L 15 55" stroke-width="1.5"/>
+            <!-- Vernier Scale markings -->
+            <path d="M 5 50 L 5 45 M 10 50 L 10 47 M 15 50 L 15 47 M 20 50 L 20 47 M 25 50 L 25 45" opacity="0.7"/>
+            <!-- Thumb screw -->
+            <circle cx="30" cy="32" r="3" fill="rgba(100,255,218,0.2)"/>
+            <line x1="28" y1="32" x2="32" y2="32" stroke-width="0.5"/>
+          </g>
+
+          <!-- Depth rod -->
+          <line x1="190" y1="40" x2="198" y2="40" stroke-width="1"/>
+        </g>
+      </svg>
+
+      <!-- Propeller (Pervane) -->
+      <svg class="luxury-art art-propeller" viewBox="0 0 100 100">
+        <g class="prop-spin" fill="rgba(100, 255, 218, 0.1)" stroke="rgba(100, 255, 218, 0.4)" stroke-width="1">
+          <circle cx="50" cy="50" r="8" />
+          <path d="M 50 42 C 60 20 80 20 80 42 C 80 50 60 50 50 42" />
+          <path d="M 50 42 C 60 20 80 20 80 42 C 80 50 60 50 50 42" transform="rotate(72 50 50)" />
+          <path d="M 50 42 C 60 20 80 20 80 42 C 80 50 60 50 50 42" transform="rotate(144 50 50)" />
+          <path d="M 50 42 C 60 20 80 20 80 42 C 80 50 60 50 50 42" transform="rotate(216 50 50)" />
+          <path d="M 50 42 C 60 20 80 20 80 42 C 80 50 60 50 50 42" transform="rotate(288 50 50)" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Bioluminescent Flow Container -->
+    <div class="biolume-container">
+      <div class="biolume-trail trail-1"></div>
+      <div class="biolume-trail trail-2"></div>
+      <div class="biolume-trail trail-3"></div>
+    </div>
+
+
+
+
+    <!-- ADVANCED TACTICAL NAVAL RADAR -->
+    <div class="tactical-radar">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
+        <!-- Radar Background & Glow -->
+        <circle cx="100" cy="100" r="98" fill="rgba(10, 25, 47, 0.4)" stroke="rgba(100, 255, 218, 0.15)" stroke-width="1.5" />
+        
+        <!-- Range Rings -->
+        <circle cx="100" cy="100" r="75" fill="none" stroke="rgba(100, 255, 218, 0.1)" stroke-width="0.5" />
+        <circle cx="100" cy="100" r="50" fill="none" stroke="rgba(100, 255, 218, 0.08)" stroke-width="0.5" />
+        <circle cx="100" cy="100" r="25" fill="none" stroke="rgba(100, 255, 218, 0.08)" stroke-width="0.5" />
+        
+        <!-- Crosshair / Axis -->
+        <line x1="100" y1="2" x2="100" y2="198" stroke="rgba(100, 255, 218, 0.05)" stroke-width="0.5" />
+        <line x1="2" y1="100" x2="198" y2="100" stroke="rgba(100, 255, 218, 0.05)" stroke-width="0.5" />
+        
+        <!-- Navigation Markers -->
+        <g fill="rgba(100, 255, 218, 0.5)" font-family="monospace" font-size="7" font-weight="bold">
+          <text x="96" y="15">N</text>
+          <text x="96" y="193">S</text>
+          <text x="185" y="103">E</text>
+          <text x="8" y="103">W</text>
+        </g>
+
+        <!-- Fixed Targets (Blips) -->
+        <g opacity="0.6">
+          <rect x="140" y="60" width="4" height="4" fill="#64FFDA" />
+          <rect x="70" y="150" width="3" height="3" fill="#64FFDA" />
+          <rect x="160" y="130" width="5" height="2" fill="#64FFDA" />
+        </g>
+
+        <!-- Scanning Beam with Glow -->
+        <g class="radar-beam">
+           <line x1="100" y1="100" x2="100" y2="10" stroke="#64FFDA" stroke-width="1.5" />
+           <path d="M 100 100 L 100 10 A 90 90 0 0 1 150 25 Z" fill="url(#radar-sweep)" opacity="0.3" />
+        </g>
+
+        <defs>
+          <linearGradient id="radar-sweep" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="150" y2="25">
+            <stop offset="0%" stop-color="rgba(100, 255, 218, 0.8)" />
+            <stop offset="100%" stop-color="transparent" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="radar-data">RANGE: 24nm</div>
+    </div>
+
+  </div>
+
+  <!-- Cursor Interaction Layer -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+
+  <!-- ═══════════════════════════════════════════════ NAVBAR ══ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="#hero" class="nav-logo" aria-label="Delfin Su Aydoğan — Home">
+        <svg class="dolphin-anim" width="38" height="38" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 4 18 C 6 12, 14 6, 22 10 Q 27 12, 30 16 L 30 18 C 28 16, 24 16, 20 18 C 14 21, 8 22, 4 18 Z" fill="rgba(100, 255, 218, 0.4)"/>
+            <path d="M 16 8 Q 14 2, 12 2 Q 15 5, 18 10"/>
+            <path d="M 12 21 L 14 26 L 16 20"/>
+            <circle cx="8" cy="14" r="1.5" fill="#64FFDA" stroke="none"/>
+          </g>
+        </svg>
+        <span class="nav-brand">Delfin Su Aydoğan</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#about"     class="nav-link" id="nav-about">About</a></li>
+        <li><a href="#notes"     class="nav-link" id="nav-notes">My Academic Course Notes</a></li>
+        <li><a href="#gallery"   class="nav-link" id="nav-gallery">My Projects &amp; Designs</a></li>
+        <li><a href="#tools"     class="nav-link" id="nav-tools">Tools</a></li>
+        <li><a href="#contact"   class="nav-link nav-cta" id="nav-contact">Contact</a></li>
+      </ul>
+
+      <!-- Live Clock Widget -->
+      <div class="nav-clock" id="nav-clock">
+        <div class="clock-item">
+          <span class="clock-label">Time:</span>
+          <span id="nav-time">00:00:00</span>
+        </div>
+        <div class="clock-divider">|</div>
+        <div class="clock-item">
+          <span class="clock-label">Date:</span>
+          <span id="nav-date">00.00.0000</span>
+        </div>
+      </div>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="#about"   class="mob-link">About</a>
+      <a href="#notes"   class="mob-link">My Academic Course Notes</a>
+      <a href="#gallery" class="mob-link">My Projects &amp; Designs</a>
+      <a href="#tools"   class="mob-link">Tools</a>
+      <a href="#contact" class="mob-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════ HERO ══ -->
+  <section class="hero" id="hero" aria-labelledby="hero-name">
+    <div class="hero-content">
+
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>[CURRENT STATUS: OPEN TO OPPORTUNITIES]</span>
+      </div>
+
+      <p class="hero-greeting reveal-up">Hi, I'm</p>
+      <h1 class="hero-name reveal-up" id="hero-name">DELFİN SU AYDOĞAN</h1>
+
+      <p class="hero-title reveal-up">Çanakkale Onsekiz Mart University - Shipbuilding and Ship Machinery</p>
+
+      <div class="hero-buttons reveal-up">
+        <a href="#gallery" class="btn btn-primary" id="hero-btn-primary">
+          <span>Explore Works</span>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-secondary" id="hero-btn-secondary">
+          <span>Contact Me</span>
+        </a>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator reveal-up" aria-hidden="true">
+        <span class="scroll-label">Scroll Down</span>
+        <div class="scroll-line"></div>
+        <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- ═══════════════════════════════════════════════ ABOUT / TECHNICAL ID CARD ══ -->
+  <section class="section" id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">01 — Identity</span>
+        <h2 class="section-title" id="about-heading">Technical Identity Card</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="id-card reveal-up">
+        <div class="id-card-inner">
+          
+          <!-- LEFT COLUMN: Profile & Icon -->
+          <div class="id-left">
+            <div class="id-photo-frame">
+              <!-- Placeholder for user profile photo -->
+              <div class="photo-placeholder">
+                <svg class="photo-overlay" viewBox="0 0 100 100">
+                  <path d="M0 10 L10 10 L10 0 M90 0 L90 10 L100 10 M100 90 L90 90 L90 100 M10 100 L10 90 L0 90" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                  <circle cx="50" cy="50" r="2" fill="currentColor" opacity="0.3"/>
+                </svg>
+                <img src="assets/profile.jpg" alt="Delfin Su Aydoğan Profile" class="id-photo">
+              </div>
+            </div>
+            
+            <div class="id-badge-area">
+              <svg class="id-badge-icon" viewBox="0 0 100 100">
+                <!-- Simple nautical propeller icon -->
+                <circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M50 42 C40 25 25 25 25 40 C35 50 45 42 50 42Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M50 42 C40 25 25 25 25 40 C35 50 45 42 50 42Z" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(120 50 50)"/>
+                <path d="M50 42 C40 25 25 25 25 40 C35 50 45 42 50 42Z" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(240 50 50)"/>
+              </svg>
+              <div class="id-badge-text">Naval Architect Candidate</div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Technical Specs -->
+          <div class="id-right">
+            <div class="id-specs">
+              <!-- Field: Name -->
+              <div class="spec-row spec-row--aqua">
+                <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                <div class="spec-content">
+                  <span class="spec-label">NAME</span>
+                  <span class="spec-value">DELFİN SU AYDOĞAN</span>
+                </div>
+              </div>
+
+              <!-- Field: University -->
+              <div class="spec-row spec-row--violet">
+                <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+                <div class="spec-content">
+                  <span class="spec-label">UNIVERSITY</span>
+                  <span class="spec-value">Çanakkale Onsekiz Mart University</span>
+                </div>
+              </div>
+
+              <!-- Field: Department -->
+              <div class="spec-row spec-row--blue">
+                <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M12 8l-4 4 4 4M12 8l4 4-4 4"/></svg></div>
+                <div class="spec-content">
+                  <span class="spec-label">DEPARTMENT</span>
+                  <span class="spec-value">Naval Architecture and Shipbuilding</span>
+                </div>
+              </div>
+
+              <!-- Field: Status -->
+              <div class="spec-row spec-row--amber">
+                <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                <div class="spec-content">
+                  <span class="spec-label">STATUS</span>
+                  <span class="spec-value">Naval Architecture Candidate | Freshman</span>
+                </div>
+              </div>
+
+              <!-- Field: Focus Areas -->
+              <div class="spec-row spec-row--rose">
+                <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                <div class="spec-content">
+                  <span class="spec-label">FOCUS AREAS</span>
+                  <span class="spec-value">Yacht Design, Marine Aesthetics</span>
+                </div>
+              </div>
+
+              <!-- Field: Discipline -->
+              <div class="spec-row spec-row--emerald">
+                <div class="spec-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <div class="spec-content">
+                  <span class="spec-label">DISCIPLINE</span>
+                  <span class="spec-value">"The Naval Narrative" — Systematic Design Documentation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ═══════════════════════════════════════════════ ENGINEERING NOTES ══ -->
+  <section class="section section-alt" id="notes" aria-labelledby="notes-heading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">02 — Academic Work</span>
+        <h2 class="section-title" id="notes-heading">My Academic Course Notes</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="notes-grid">
+
+        <!-- Note Card 1 -->
+        <article class="note-card reveal-up" id="note-card-1" aria-labelledby="note-title-1">
+          <div class="note-card-inner">
+            <div class="note-header">
+              <div class="note-number" aria-hidden="true">01</div>
+              <div class="note-category">TBA</div>
+            </div>
+            <div class="note-spiral" aria-hidden="true"></div>
+            <h3 class="note-title" id="note-title-1">Coming Soon...</h3>
+            <p class="note-desc">Academic notes and documentation for this module are currently being prepared.</p>
+            <div class="note-footer">
+              <span class="note-date">--</span>
+              <button class="note-open-btn" aria-label="Open Note" id="note-btn-1">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note Card 2 -->
+        <article class="note-card reveal-up" id="note-card-2" aria-labelledby="note-title-2">
+          <div class="note-card-inner">
+            <div class="note-header">
+              <div class="note-number" aria-hidden="true">02</div>
+              <div class="note-category">TBA</div>
+            </div>
+            <div class="note-spiral" aria-hidden="true"></div>
+            <h3 class="note-title" id="note-title-2">Coming Soon...</h3>
+            <p class="note-desc">Academic notes and documentation for this module are currently being prepared.</p>
+            <div class="note-footer">
+              <span class="note-date">--</span>
+              <button class="note-open-btn" aria-label="Open Note" id="note-btn-2">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note Card 3 -->
+        <article class="note-card reveal-up" id="note-card-3" aria-labelledby="note-title-3">
+          <div class="note-card-inner">
+            <div class="note-header">
+              <div class="note-number" aria-hidden="true">03</div>
+              <div class="note-category">TBA</div>
+            </div>
+            <div class="note-spiral" aria-hidden="true"></div>
+            <h3 class="note-title" id="note-title-3">Coming Soon...</h3>
+            <p class="note-desc">Academic notes and documentation for this module are currently being prepared.</p>
+            <div class="note-footer">
+              <span class="note-date">--</span>
+              <button class="note-open-btn" aria-label="Open Note" id="note-btn-3">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ GALLERY ══ -->
+  <section class="section" id="gallery" aria-labelledby="gallery-heading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">03 — Drawings &amp; Projects</span>
+        <h2 class="section-title" id="gallery-heading">My Projects &amp; Designs</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="gallery-grid">
+
+        <!-- Item 1 -->
+        <div class="gallery-item reveal-up" id="gallery-item-1" tabindex="0" role="img" aria-label="Gallery Item 1">
+          <div class="gallery-placeholder">
+            <div class="gallery-cross" aria-hidden="true"></div>
+            <span>Work in Progress</span>
+          </div>
+          <div class="gallery-overlay">
+            <h3>Coming Soon...</h3>
+            <span>TBA</span>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item reveal-up" id="gallery-item-2" tabindex="0" role="img" aria-label="Gallery Item 2">
+          <div class="gallery-placeholder">
+            <div class="gallery-cross" aria-hidden="true"></div>
+            <span>Work in Progress</span>
+          </div>
+          <div class="gallery-overlay">
+            <h3>Coming Soon...</h3>
+            <span>TBA</span>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item reveal-up" id="gallery-item-3" tabindex="0" role="img" aria-label="Gallery Item 3">
+          <div class="gallery-placeholder">
+            <div class="gallery-cross" aria-hidden="true"></div>
+            <span>Work in Progress</span>
+          </div>
+          <div class="gallery-overlay">
+            <h3>Coming Soon...</h3>
+            <span>TBA</span>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ TOOLS ══ -->
+  <section class="section section-alt" id="tools" aria-labelledby="tools-heading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">04 — Technology &amp; Software</span>
+        <h2 class="section-title" id="tools-heading" style="font-size: 2.8rem;">Technical Stack &amp; Evolution</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="tools-wrapper reveal-up">
+
+        <div class="tools-group">
+          <h3 class="tools-group-label">Design &amp; Modeling</h3>
+          <div class="pills-cloud" id="tools-design" role="list">
+            <span class="pill" role="listitem">AutoCAD <span style="opacity:0.6; font-weight:400; font-size:0.85em; padding-left:6px;">| In Progress</span></span>
+            <span class="pill" role="listitem">Rhinoceros <span style="opacity:0.6; font-weight:400; font-size:0.85em; padding-left:6px;">| Learning Phase</span></span>
+            <span class="pill" role="listitem">SolidWorks <span style="opacity:0.6; font-weight:400; font-size:0.85em; padding-left:6px;">| Learning Phase</span></span>
+            <span class="pill" role="listitem">3ds Max <span style="opacity:0.6; font-weight:400; font-size:0.85em; padding-left:6px;">| Learning Phase</span></span>
+          </div>
+        </div>
+
+        <div class="tools-group">
+          <h3 class="tools-group-label">Engineering &amp; Analysis</h3>
+          <div class="pills-cloud" id="tools-engineering" role="list">
+            <span class="pill pill--orange" role="listitem">Maxsurf <span style="opacity:0.6; font-weight:400; font-size:0.85em; padding-left:6px;">| Learning Phase</span></span>
+            <span class="pill pill--orange" role="listitem">STAR-CCM+ <span style="opacity:0.6; font-weight:400; font-size:0.85em; padding-left:6px;">| Learning Phase</span></span>
+          </div>
+        </div>
+
+        <div class="tools-group">
+          <h3 class="tools-group-label">Developer &amp; AI Ecosystem</h3>
+          <div class="pills-cloud" id="tools-dev" role="list">
+            <span class="pill pill--ghost" role="listitem">Visual Studio Code <span style="opacity:0.6; font-weight:400; font-size:0.85em; padding-left:6px;">| In Progress</span></span>
+            <span class="pill pill--ghost" role="listitem">Antigravity <span style="opacity:0.6; font-weight:400; font-size:0.85em; padding-left:6px;">| In Progress</span></span>
+            <span class="pill pill--ghost" role="listitem">Python <span style="opacity:0.6; font-weight:400; font-size:0.85em; padding-left:6px;">| Learning Phase</span></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ CONTACT / FOOTER ══ -->
+  <section class="section" id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">05 — Contact</span>
+        <h2 class="section-title" id="contact-heading">Get In Touch</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Form -->
+        <div class="contact-form-wrap reveal-up">
+          <form class="contact-form" id="contact-form" novalidate aria-label="Contact Form">
+            <div class="form-group">
+              <label for="form-name" class="form-label">Name</label>
+              <input type="text" id="form-name" name="name" class="form-input" placeholder="Your Name" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="form-email" class="form-label">Email</label>
+              <input type="email" id="form-email" name="email" class="form-input" placeholder="Your Email" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="form-message" class="form-label">Message</label>
+              <textarea id="form-message" name="message" class="form-input form-textarea" placeholder="How can I help you?" rows="5"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit" id="form-submit-btn" style="width: 100%; justify-content: center;">
+              <span>Send Message</span>
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" style="width: 18px; height: 18px;"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Social / Info -->
+        <div class="contact-info reveal-up">
+          <p class="contact-tagline">Let's Build the Future of the Seas Together!</p>
+          <p style="color: var(--clr-text-muted); font-size: 0.95rem; margin-top: -1rem; margin-bottom: 1rem;">If you have project ideas, technical questions, or want to collaborate on naval design, I'm just a message away.</p>
+
+          <a href="mailto:delfinsu07@gmail.com" class="social-card email-card" id="contact-email-link">
+            <div class="social-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="social-card-text">
+              <span class="social-card-label">Email</span>
+              <span class="social-card-handle">delfinsu07@gmail.com</span>
+            </div>
+          </a>
+
+          <div class="social-links" role="list" aria-label="Social Media Links">
+            <a href="https://github.com/Q-delphie" class="social-card" id="social-github" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="GitHub">
+              <div class="social-card-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </div>
+              <div class="social-card-text">
+                <span class="social-card-label">GitHub</span>
+                <span class="social-card-handle">Q-delphie</span>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/delfin-su-aydoğan-b35b05388" class="social-card" id="social-linkedin" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="LinkedIn">
+              <div class="social-card-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </div>
+              <div class="social-card-text">
+                <span class="social-card-label">LinkedIn</span>
+                <span class="social-card-handle">delfin-su-aydoğan</span>
+              </div>
+            </a>
+            <a href="https://t.me/delfinno_o" class="social-card" id="social-telegram" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Telegram">
+              <div class="social-card-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.181-4.686c.223-.194-.048-.302-.346-.104l-6.4 4.026-2.76-.86c-.6-.188-.61-.6-.125-.86l10.793-4.168c.5-.188.948.114.78.966z"/></svg>
+              </div>
+              <div class="social-card-text">
+                <span class="social-card-label">Telegram</span>
+                <span class="social-card-handle">@delfinno_o</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="contact-location">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            <span>Çanakkale, Türkiye</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ FOOTER BAR ══ -->
+  <footer class="footer-bar" role="contentinfo">
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; <span id="footer-year">2026</span> Delfin Su Aydoğan | Naval Architecture &amp; Design</span>
+      <span class="footer-motto">Navigating through innovation.</span>
+
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════ BACK TO TOP ══ -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to Top" title="Back to Top">
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
